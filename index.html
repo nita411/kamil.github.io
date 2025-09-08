@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Portofolio Siswa</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Roboto:wght@400;700&display=swap');
+
+    :root {
+      --orange: #FF6B01;
+      --dark-orange: #e65500;
+      --black: #1a1a1a;
+      --dark-gray: #222222;
+      --light-gray: #eee;
+      --red: #d62828;
+      --shadow: rgba(0,0,0,0.5);
+      --font-primary: 'Orbitron', sans-serif;
+      --font-secondary: 'Roboto', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-secondary);
+      background: linear-gradient(135deg, #1a1a1a 0%, #000000 100%);
+      color: var(--light-gray);
+      scroll-behavior: smooth;
+    }
+
+    header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      background-color: var(--black);
+      box-shadow: 0 2px 8px var(--shadow);
+      z-index: 1000;
+    }
+
+    nav {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 1rem;
+    }
+
+    .logo {
+      font-family: var(--font-primary);
+      font-weight: 700;
+      font-size: 1.8rem;
+      color: var(--orange);
+      text-shadow: 0 0 8px var(--orange);
+      letter-spacing: 0.2em;
+      user-select: none;
+      cursor: default;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.6rem;
+      margin: 0; padding: 0;
+    }
+
+    nav ul li a {
+      color: var(--light-gray);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 0.4rem 0.8rem;
+      border-radius: 4px;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    nav ul li a:hover,
+    nav ul li a:focus {
+      background-color: var(--orange);
+      color: var(--black);
+      outline: none;
+      box-shadow: 0 0 12px var(--orange);
+    }
+
+    main {
+      margin-top: 80px;
+      max-width: 1100px;
+      margin-left: auto;
+      margin-right: auto;
+      padding: 1rem 1rem 4rem;
+    }
+
+    section {
+      margin-bottom: 5rem;
+    }
+
+    /* Home Section */
+    #home {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 2rem;
+      padding-top: 2rem;
+      justify-content: center;
+    }
+
+    #home .avatar {
+      flex: 0 0 280px;
+      max-width: 280px;
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      overflow: hidden;
+      box-shadow: 0 0 20px var(--orange);
+      border: 4px solid var(--orange);
+      background: black;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #home .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
+    }
+
+    #home .profile-info {
+      flex: 1 1 400px;
+      color: var(--light-gray);
+      max-width: 600px;
+      text-align: center;
+    }
+
+    #home .profile-info h1 {
+      font-family: var(--font-primary);
+      font-size: 3rem;
+      margin: 0 0 0.3rem;
+      color: var(--orange);
+      text-shadow: 0 0 10px var(--orange);
+      user-select: none;
+    }
+
+    #home .profile-info h2 {
+      font-weight: 700;
+      font-size: 1.3rem;
+      margin-top: 0;
+      margin-bottom: 1rem;
+      color: #f39c12;
+      letter-spacing: 0.05em;
+      user-select: none;
+    }
+
+    #home .profile-info p {
+      font-size: 1.1rem;
+      line-height: 1.6;
+      max-width: 520px;
+      margin-left: auto;
+      margin-right: auto;
+      user-select: none;
+    }
+
+    /* Skill Section */
+    #skill h2 {
+      font-family: var(--font-primary);
+      font-size: 2.4rem;
+      color: var(--orange);
+      text-align: center;
+      margin-bottom: 3rem;
+      text-shadow: 0 0 15px var(--orange);
+      user-select: none;
+    }
+
+    .skill-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+    }
+
+    .skill {
+      background: var(--dark-gray);
+      padding: 1rem 1.5rem;
+      border-radius: 10px;
+      box-shadow: 0 0 10px #ff6b0133;
+      transition: box-shadow 0.3s ease;
+    }
+
+    .skill:hover {
+      box-shadow: 0 0 20px var(--orange);
+    }
+
+    .skill-name {
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      font-size: 1.1rem;
+      color: var(--orange);
+      user-select: none;
+    }
+
+    .progress {
+      background: #333;
+      border-radius: 20px;
+      overflow: hidden;
+      height: 18px;
+    }
+
+    .progress-bar {
+      height: 18px;
+      background-image: linear-gradient(45deg, #ff6b01, #f39c12);
+      border-radius: 20px;
+      transition: width 1s ease;
+    }
+
+    /* Gallery Section */
+    #gallery h2 {
+      font-family: var(--font-primary);
+      font-size: 2.4rem;
+      color: var(--orange);
+      text-align: center;
+      margin-bottom: 3rem;
+      text-shadow: 0 0 15px var(--orange);
+      user-select: none;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px var(--shadow);
+      cursor: pointer;
+      transition: transform 0.3s ease;
+      border: 3px solid var(--orange);
+      background-color: var(--dark-gray);
+      outline-offset: 3px;
+    }
+
+    .gallery-item:focus,
+    .gallery-item:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 20px var(--orange);
+      border-color: var(--light-gray);
+      outline: none;
+    }
+
+    .gallery-item img {
+      display: block;
+      width: 100%;
+      height: auto;
+      filter: brightness(0.85);
+      transition: filter 0.3s ease;
+      user-select: none;
+    }
+
+    .gallery-item:hover img,
+    .gallery-item:focus img {
+      filter: brightness(1);
+    }
+
+    .gallery-caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      padding: 0.8rem;
+      background: linear-gradient(transparent, rgba(26,26,26,0.95));
+      color: var(--orange);
+      font-weight: 700;
+      font-family: var(--font-primary);
+      font-size: 1rem;
+      text-align: center;
+      user-select: none;
+    }
+
+    /* Contact Section */
+    #contact h2 {
+      font-family: var(--font-primary);
+      font-size: 2.4rem;
+      color: var(--orange);
+      text-align: center;
+      margin-bottom: 3rem;
+      text-shadow: 0 0 15px var(--orange);
+      user-select: none;
+    }
+
+    form {
+      max-width: 600px;
+      margin: 0 auto;
+      background: var(--dark-gray);
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 0 20px #ff6b0133;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 700;
+      color: var(--orange);
+      font-family: var(--font-primary);
+      letter-spacing: 0.05em;
+      user-select: none;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    textarea {
+      width: 100%;
+      padding: 0.7rem;
+      margin-bottom: 1.5rem;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-family: var(--font-secondary);
+      background: #222;
+      color: var(--light-gray);
+      transition: box-shadow 0.3s ease;
+    }
+
+    input[type="text"]:focus,
+    input[type="email"]:focus,
+    textarea:focus {
+      outline: none;
+      box-shadow: 0 0 8px var(--orange);
+      background: #2a2a2a;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    button {
+      background-color: var(--orange);
+      border: none;
+      padding: 0.8rem 2rem;
+      font-weight: 700;
+      font-family: var(--font-primary);
+      font-size: 1.1rem;
+      color: var(--black);
+      border-radius: 10px;
+      cursor: pointer;
+      box-shadow: 0 0 15px var(--orange);
+      transition: background-color 0.3s ease, color 0.3s ease;
+      user-select: none;
+    }
+
+    button:hover,
+    button:focus {
+      background-color: var(--dark-orange);
+      color: var(--light-gray);
+      outline: none;
+      box-shadow: 0 0 25px var(--dark-orange);
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 3rem;
+      padding: 1rem 0;
+      text-align: center;
+      color: #555;
+      font-size: 0.9rem;
+      font-family: var(--font-secondary);
+      user-select: none;
+    }
+
+    /* Responsive */
+    @media (max-width: 640px) {
+      #home {
+        flex-direction: column;
+        text-align: center;
+      }
+      #home .profile-info {
+        flex: unset;
+      }
+      nav ul {
+        gap: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="logo" aria-label="Logo">WEB PORTOFOLIO</div>
+      <ul>
+        <li><a href="#home" tabindex="1">Home</a></li>
+        <li><a href="#skill" tabindex="2">Skill</a></li>
+        <li><a href="#gallery" tabindex="3">Gallery</a></li>
+        <li><a href="#contact" tabindex="4">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Home/Profile Section -->
+    <section id="home" aria-label="Home and Profile Section">
+      <div class="avatar" aria-label="Profile picture">
+        <img src="hikmal.jpeg" width="100" height="100">
+      </div>
+      <div class="profile-info">
+        <h1>Hikmal Maulana Kamil</h1>
+        <h2>Youtuber & Web Developer</h2>
+        <p>
+        Saya adalah siswa kelas 10 di SMKN 1 Maja yang mengambil jurusan Pengembangan Perangkat Lunak dan Gim.
+        Saya bersemangat dalam bidang teknologi dan pengembangan web, saya telah membuat beberapa proyek menarik yang bisa Anda lihat di galeri.
+        </p>
+      </div>
+    </section>
+
+    <!-- Skill Section -->
+    <section id="skill" aria-label="Skills Section">
+      <h2>My Skills</h2> 
+        <div classs="skill-list" role="list">
+        <div class="skill" role="listitem">
+          <div class="skill-name">HTML</div>
+          <div class="progress" aria-label="HTML skill level">
+            <div class="progress-bar" style="width: 90%;"></div>
+          </div>
+        </div>
+        <div class="skill" role="listitem">
+          <div class="skill-name">CSS</div>
+          <div class="progress" aria-label="CSS skill level">
+            <div class="progress-bar" style="width: 75%;"></div>
+          </div>
+        </div>
+        <div class="skill" role="listitem">
+          <div class="skill-name">JavaScript</div>
+          <div class="progress" aria-label="JavaScript skill level">
+            <div class="progress-bar" style="width: 60%;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" aria-label="Gallery Section">
+      <h2>Gallery</h2>
+      <div class="gallery-grid">
+        <div class="gallery-item" tabindex="0">
+          <img src="ulangan.jpeg" alt="Naruto performing Rasengan" />
+          <div class="gallery-caption">Ulangan</div>
+        </div>
+        <div class="gallery-item" tabindex="0">
+          <img src="makalah.jpeg" alt="Naruto" />
+          <div class="gallery-caption">Proposal Seni Budaya</div>
+        </div>
+        <div class="gallery-item" tabindex="0">
+          <img src="yt.jpeg" alt="Kurama Chakra Mode" />
+          <div class="gallery-caption">YouTube</div>
+        </div>
+      </div>
+    </section>
+    <!-- Contact Section -->
+    <section id="contact" aria-label="Contact Section">
+      <h2>Contact Me</h2>
+      <form id="contactForm" aria-label="Contact form">
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" placeholder="Your name" required autocomplete="name" />
+
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="Your email" required autocomplete="email" />
+
+        <label for="message">Message</label>
+        <textarea id="message" name="message" placeholder="Write your message here..." required></textarea>
+
+        <button type="submit" aria-label="Send message button">Send Message</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>By Hikmal Maulana Kamil X PPLG 1</p>
+  </footer>
+
+  <script>
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = this.name.value.trim();
+      const email = this.email.value.trim();
+      const message = this.message.value.trim();
+      if (!name || !email || !message) {
+        alert('Please fill out all fields.');
+        return;
+      }
+      alert('Terima kasih, ' + name + '! Pesan telah terkirim.');
+      this.reset();
+    });
+  </script>
+</body>
+</html>
+
+
